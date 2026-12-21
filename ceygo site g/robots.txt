@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Yayınlarken özel alan adınız varsa alan-adi-ayarla.ps1 ile güncelleyin
+Sitemap: https://ceygo.web.app/sitemap.xml

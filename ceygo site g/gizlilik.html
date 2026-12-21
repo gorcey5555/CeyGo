@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Gizlilik Politikası ve KVKK Bilgilendirmesi — CeyGo</title>
+  <meta name="description" content="CeyGo elektrikli araç şarj istasyonları uygulamasının gizlilik politikası, konum verisi kullanımı, çerez/yerel depolama ve güvenlik ilkeleri." />
+  <link rel="canonical" href="https://ceygo.web.app/gizlilik.html" />
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <a href="./" class="brand-link" aria-label="CeyGo ana sayfa">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CeyGo</strong>
+          <small>EV Şarj & Rota</small>
+        </span>
+      </a>
+    </div>
+    <div class="topbar-actions">
+      <a href="./" class="btn btn-primary">Haritaya Dön</a>
+    </div>
+  </header>
+
+  <main class="legal-page">
+    <article class="legal-card">
+      <h1>Gizlilik Politikası &amp; KVKK Bilgilendirmesi</h1>
+      <p class="legal-updated">Son güncelleme: 21 Aralık 2026</p>
+
+      <h2>1. Genel Bilgilendirme</h2>
+      <p>
+        <strong>CeyGo</strong>, kullanıcıların elektrikli araç şarj istasyonlarını harita üzerinde görmesini,
+        rota oluşturmasını ve yakındaki istasyonlara yol tarifi almasını sağlayan ücretsiz bir web uygulamasıdır.
+        Kullanıcı verilerinin gizliliğine ve güvenliğine öncelik veriyoruz.
+      </p>
+
+      <h2>2. Konum Verisi Kullanımı</h2>
+      <p>
+        "Yakınımdakiler" veya "Rota Çiz &amp; Götür" özelliklerini kullandığınızda tarayıcınızdan konum izni istenir.
+        Konum koordinatlarınız yalnızca <strong>kendi cihazınızda</strong> mesafe hesaplamak, haritayı odaklamak ve
+        seçtiğiniz istasyona rota çizmek için işlenir. CeyGo sunucularında kişisel konum geçmişi tutulmaz.
+      </p>
+
+      <h2>3. Tarayıcı Yerel Depolama (localStorage)</h2>
+      <p>
+        Uygulama yalnızca deneyiminizi iyileştirmek amacıyla şu tercihleri kendi tarayıcınızda saklar:
+      </p>
+      <ul>
+        <li>Açık / koyu tema tercihiniz</li>
+        <li>Favori şarj istasyonu kimlikleriniz</li>
+        <li>İsteğe bağlı olarak eklediğiniz OpenChargeMap API anahtarı</li>
+        <li>Başlangıç dizini görünürlük tercihiniz</li>
+      </ul>
+      <p>Bu verileri dilediğiniz zaman tarayıcı ayarlarından veya Ayarlar penceresinden temizleyebilirsiniz.</p>
+
+      <h2>4. Üçüncü Taraf Harita ve Rota Servisleri</h2>
+      <p>
+        Harita altlığı, canlı istasyon araması ve rota hesaplama işlemleri için aşağıdaki açık/üçüncü taraf servisler kullanılır:
+      </p>
+      <ul>
+        <li>OpenStreetMap / Overpass API / Nominatim (harita verisi, canlı istasyon ve adres arama)</li>
+        <li>CARTO (harita altlık karoları)</li>
+        <li>OSRM (sürüş rotası geometrisi ve tahmini süre)</li>
+        <li>OpenChargeMap (yalnızca API anahtarı eklenmişse)</li>
+        <li>Google Haritalar / Yandex Navi / Apple Haritalar (yalnızca ilgili bağlantıya tıkladığınızda dış uygulama açılır)</li>
+      </ul>
+
+      <h2>5. Güvenlik Önlemleri</h2>
+      <p>
+        CeyGo yayında <strong>HTTPS (HSTS)</strong> zorunluluğu, <strong>Content-Security-Policy (CSP)</strong>,
+        <strong>X-Frame-Options: DENY</strong>, <strong>X-Content-Type-Options: nosniff</strong>,
+        <strong>Referrer-Policy</strong> ve <strong>Permissions-Policy</strong> başlıklarıyla korunur.
+        Dış kaynaklardan gelen bağlantılar ve içerikler istemci tarafında doğrulanıp filtrelenir.
+      </p>
+
+      <h2>6. İletişim ve Güvenlik Bildirimi</h2>
+      <p>
+        Güvenlik açığı veya gizlilik sorularınız için <code>.well-known/security.txt</code> dosyasında belirtilen
+        iletişim adresi üzerinden ulaşabilirsiniz.
+      </p>
+
+      <div style="margin-top:24px;">
+        <a href="./" class="btn btn-primary">← CeyGo Haritasına Dön</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
