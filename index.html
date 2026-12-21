@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Güvenlik & Gizlilik -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://overpass-api.de https://overpass.kumi.systems https://maps.mail.ru https://nominatim.openstreetmap.org https://router.project-osrm.org https://api.openchargemap.io https://www.google-analytics.com https://region1.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+
+  <!-- Temel SEO -->
+  <title>CeyGo — Elektrikli Araç Şarj İstasyonları & Rota Haritası</title>
+  <meta name="description" content="CeyGo ile Türkiye ve dünya genelindeki elektrikli araç şarj istasyonlarını canlı haritada bulun. Hızlı konum tespitiyle en yakın ZES, Trugo, Eşarj, Voltrun, Tesla veya Astor istasyonuna rota çizin ve yola çıkın." />
+  <meta name="keywords" content="CeyGo, elektrikli araç şarj istasyonu, şarj istasyonları haritası, ZES, Trugo, Eşarj, Voltrun, Tesla Supercharger, CCS2, Type 2, DC hızlı şarj, yakınımdaki şarj istasyonu, şarj istasyonu rota" />
+  <meta name="author" content="CeyGo" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ceygo.web.app/" />
+  <meta name="theme-color" content="#0d9488" />
+
+  <!-- Google Search Console Doğrulama (Yayınlarken content değerini güncelleyin) -->
+  <!-- <meta name="google-site-verification" content="GOOGLE_VERIFICATION_CODE" /> -->
+
+  <!-- Open Graph / Sosyal Medya -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="CeyGo" />
+  <meta property="og:title" content="CeyGo — Elektrikli Araç Şarj İstasyonları & Rota Haritası" />
+  <meta property="og:description" content="Türkiye ve dünyadaki elektrikli araç şarj istasyonlarını canlı haritada görün, güce ve soket tipine göre filtreleyin, tek tıkla rota çizip gidin." />
+  <meta property="og:url" content="https://ceygo.web.app/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CeyGo — Elektrikli Araç Şarj İstasyonları & Rota Haritası" />
+  <meta name="twitter:description" content="ZES, Trugo, Eşarj, Voltrun, Tesla ve canlı OpenStreetMap şarj istasyonları tek haritada; tek tıkla rota çizin ve yola çıkın." />
+
+  <!-- PWA & İkon (Göreli yol: hem file:// hem sunucu üzerinde çalışır) -->
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="icons/favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Fontlar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet & MarkerCluster (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <!-- Uygulama Stilleri -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Google Yapılandırılmış Veri (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CeyGo",
+    "url": "https://ceygo.web.app/",
+    "inLanguage": "tr-TR",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Web",
+    "description": "CeyGo: Türkiye ve dünya genelindeki elektrikli araç şarj istasyonlarını canlı OpenStreetMap verisi, hızlı konum bulma ve rota çizimiyle gösteren ücretsiz web haritası.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "TRY"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Elektrikli araç şarj istasyonları verisi nereden geliyor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CeyGo, haritayı yakınlaştırdığınız bölgedeki istasyonları canlı olarak OpenStreetMap (Overpass API) üzerinden çeker; isteğe bağlı olarak OpenChargeMap API anahtarınızla ek veri de birleştirebilirsiniz. Türkiye geneli hızlı başlangıç dizini ise anında görüntüleme sağlar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "DC hızlı şarj ile AC şarj arasındaki fark nedir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AC şarj genellikle 3.7 kW ile 22 kW arasındadır ve uzun süreli parklar ile ev/iş yeri için uygundur. DC hızlı şarj ise 50 kW'tan 350+ kW'a kadar güç sunarak aracın bataryasını çok daha kısa sürede doldurur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Anlık doluluk ve fiyat bilgisi nasıl doğrulanır?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Açık kaynak harita verileri istasyon konumunu, soket tiplerini ve güç değerlerini gösterir. Güncel kWh tarifeleri, üyelik ve anlık boş soket durumu için her zaman ilgili operatörün (ZES, Trugo, Eşarj, Voltrun vb.) mobil uygulamasını kontrol etmeniz önerilir."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#station-list">İstasyon listesine geç</a>
+
+  <!-- Üst Uygulama Çubuğu -->
+  <header class="topbar" role="banner">
+    <div class="topbar-brand">
+      <a href="./" class="brand-link" aria-label="CeyGo ana sayfa">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CeyGo</strong>
+          <small>EV Şarj & Rota</small>
+        </span>
+      </a>
+    </div>
+
+    <!-- Arama Kutusu -->
+    <form class="search-form" id="search-form" role="search" autocomplete="off">
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Şehir, ilçe, AVM veya istasyon ara (ör: Kadıköy, Ankara, Trugo)..."
+        aria-label="Şehir, ilçe veya şarj istasyonu ara"
+      />
+      <button type="submit" class="btn-search" id="search-submit" title="Konuma git ve tara">Ara</button>
+    </form>
+
+    <!-- Sağ Hızlı Aksiyonlar -->
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-primary btn-locate" id="btn-locate" title="Konumumu bul ve yakınımdaki istasyonları göster">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+          <circle cx="12" cy="12" r="7"></circle>
+        </svg>
+        <span class="hide-sm">Yakınımdakiler</span>
+      </button>
+
+      <button type="button" class="btn btn-icon" id="btn-settings" aria-label="Veri kaynakları ve API ayarları" title="Veri kaynakları ve API ayarları">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="btn btn-icon" id="btn-theme" aria-label="Temayı değiştir" title="Açık / Koyu tema">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Ana Uygulama Alanı (100vh Split View) -->
+  <main class="workspace" id="app-workspace">
+    <!-- Sol Panel: İstasyonlar & Rota Planlayıcı -->
+    <aside class="sidebar" id="sidebar" aria-label="Filtreler, rota planlayıcı ve istasyon listesi">
+      <!-- Panel Sekmeleri -->
+      <div class="sidebar-tabs" role="tablist" aria-label="Panel sekmeleri">
+        <button type="button" class="sidebar-tab active" id="tab-stations" role="tab" aria-selected="true">
+          ⚡ İstasyonlar
+        </button>
+        <button type="button" class="sidebar-tab" id="tab-route" role="tab" aria-selected="false">
+          🧭 Rota Planla
+        </button>
+      </div>
+
+      <!-- SEKME 1: İstasyonlar -->
+      <div class="tab-panel" id="panel-stations">
+      <!-- Hızlı Şehir Seçici -->
+      <div class="city-strip" id="city-strip" aria-label="Popüler şehirler"></div>
+
+      <!-- Filtre Çubuğu -->
+      <section class="filters-box" aria-label="İstasyon filtreleri">
+        <div class="filters-header">
+          <span class="result-summary">
+            <strong id="visible-count">0</strong> istasyon gösteriliyor
+          </span>
+          <button type="button" class="link-btn" id="btn-reset-filters">Filtreleri temizle</button>
+        </div>
+
+        <div class="filter-chips" role="group" aria-label="Şarj tipi">
+          <button type="button" class="chip active" data-type="all">Tümü</button>
+          <button type="button" class="chip" data-type="DC">DC Hızlı</button>
+          <button type="button" class="chip" data-type="AC">AC Normal</button>
+          <button type="button" class="chip chip-fav" id="btn-filter-fav" aria-pressed="false">★ Favoriler (<span id="fav-count">0</span>)</button>
+        </div>
+
+        <div class="filter-grid">
+          <label class="field">
+            <span>Operatör</span>
+            <select id="filter-operator">
+              <option value="all">Tüm Operatörler</option>
+              <option value="ZES">ZES</option>
+              <option value="Trugo">Trugo</option>
+              <option value="Eşarj">Eşarj</option>
+              <option value="Voltrun">Voltrun</option>
+              <option value="Tesla">Tesla</option>
+              <option value="Sharz.net">Sharz.net</option>
+              <option value="Astor">Astor</option>
+              <option value="Beefull">Beefull</option>
+              <option value="Oncharge">Oncharge</option>
+              <option value="Shell Recharge">Shell Recharge</option>
+              <option value="Diğer">Diğer</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Min. Güç</span>
+            <select id="filter-power">
+              <option value="0">Tümü</option>
+              <option value="22">22 kW+</option>
+              <option value="50">50 kW+</option>
+              <option value="120">120 kW+</option>
+              <option value="180">180 kW+</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Soket</span>
+            <select id="filter-socket">
+              <option value="all">Tümü</option>
+              <option value="CCS2">CCS2</option>
+              <option value="Type 2">Type 2</option>
+              <option value="CHAdeMO">CHAdeMO</option>
+              <option value="Tesla">Tesla</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Sırala</span>
+            <select id="sort-by">
+              <option value="distance">Mesafeye göre</option>
+              <option value="power">Güce göre (yüksek)</option>
+              <option value="name">İsme göre (A-Z)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="filter-in-bounds" checked />
+          <span>Sadece haritada görünen alandaki istasyonları listele</span>
+        </label>
+      </section>
+
+      <!-- Veri Kaynağı Bilgilendirme Şeridi -->
+      <div class="source-bar" id="source-bar">
+        <span class="source-dot" id="source-dot"></span>
+        <span id="source-status">Başlangıç dizini yüklendi. Canlı tarama için yakınlaşın veya "Bu Alanı Tara"ya tıklayın.</span>
+      </div>
+
+      <!-- İstasyon Listesi -->
+      <section class="station-list" id="station-list" aria-label="Şarj istasyonları listesi" tabindex="-1"></section>
+      </div>
+
+      <!-- SEKME 2: İki Şehir Arası Şarj Molalı Rota Planlayıcı -->
+      <div class="tab-panel" id="panel-route" hidden>
+        <form class="route-form" id="route-form" autocomplete="off">
+          <p class="route-intro">
+            İki şehir arası güzergahınızı hesaplayın, aracınızın menziline göre en uygun DC hızlı şarj molalarını otomatik görün.
+          </p>
+
+          <label class="field">
+            <span>Başlangıç Noktası</span>
+            <div class="route-input-row">
+              <input type="text" id="route-start" list="city-datalist" placeholder="Örn: İstanbul" required />
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-route-my-loc" title="Mevcut konumumu başlangıç yap">Konumum</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Varış Noktası</span>
+            <input type="text" id="route-end" list="city-datalist" placeholder="Örn: Antalya" required />
+          </label>
+
+          <datalist id="city-datalist"></datalist>
+
+          <div class="route-params-grid">
+            <label class="field">
+              <span>Menzil (km)</span>
+              <input type="number" id="route-range" value="400" min="100" max="950" step="10" />
+            </label>
+            <label class="field">
+              <span>Başlangıç %</span>
+              <input type="number" id="route-start-soc" value="90" min="20" max="100" step="5" />
+            </label>
+            <label class="field">
+              <span>Rezerv %</span>
+              <input type="number" id="route-reserve-soc" value="15" min="5" max="40" step="5" />
+            </label>
+            <label class="field">
+              <span>Min. Güç</span>
+              <select id="route-min-power">
+                <option value="50">50 kW+ DC</option>
+                <option value="120" selected>120 kW+ DC</option>
+                <option value="180">180 kW+ Ultra</option>
+                <option value="0">Tümü</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="route-btn-row">
+            <button type="submit" class="btn btn-primary" id="btn-calc-route">Rotayı Hesapla</button>
+            <button type="button" class="btn btn-secondary" id="btn-clear-route">Temizle</button>
+          </div>
+        </form>
+
+        <div class="route-results" id="route-results">
+          <div class="empty-state">
+            <h3>Şarj molalı rota planlamaya hazır</h3>
+            <p>Örneğin <strong>İstanbul → Antalya</strong> veya <strong>Ankara → Bodrum</strong> yazarak ara durakları ve toplam süreyi görebilirsiniz.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sağ Alan: İnteraktif Harita -->
+    <section class="map-pane" aria-label="İnteraktif şarj istasyonları haritası">
+      <div id="map"></div>
+
+      <!-- Harita Üst Kontroller -->
+      <div class="map-floating-top">
+        <button type="button" class="btn-scan" id="btn-scan-area">
+          <span class="scan-spinner" id="scan-spinner" hidden></span>
+          <svg id="scan-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+          </svg>
+          <span id="scan-label">Bu Alanı Canlı Tara</span>
+        </button>
+
+        <div class="auto-scan-pill">
+          <label>
+            <input type="checkbox" id="toggle-auto-scan" checked />
+            <span>Otomatik canlı tarama</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Harita Gösterge (Legend) -->
+      <div class="map-legend" aria-label="Güç seviyesi renk göstergesi">
+        <span class="legend-item"><i class="dot dot-ultra"></i>150+ kW Ultra</span>
+        <span class="legend-item"><i class="dot dot-fast"></i>50–149 kW DC</span>
+        <span class="legend-item"><i class="dot dot-ac"></i>AC / ≤22 kW</span>
+        <span class="legend-item"><i class="dot dot-unknown"></i>Güç belirtilmemiş</span>
+      </div>
+
+      <!-- Canlı İstasyon Navigasyon / Rota Şeridi -->
+      <div class="nav-banner" id="nav-banner" hidden aria-live="polite">
+        <div class="nav-banner-info">
+          <strong id="nav-dest-title">Hedef istasyon</strong>
+          <span id="nav-meta">Rota hesaplanıyor...</span>
+          <small id="nav-next-step"></small>
+        </div>
+        <div class="nav-banner-actions">
+          <a class="btn btn-primary btn-sm" id="nav-open-gmaps" href="#" target="_blank" rel="noopener noreferrer">Navigasyonda Aç</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="nav-close" aria-label="Rotayı kapat">Kapat</button>
+        </div>
+      </div>
+
+      <!-- Seçili İstasyon Detay Kartı / Çekmecesi -->
+      <aside class="detail-drawer" id="detail-drawer" hidden aria-label="Seçili istasyon detayları">
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Detayı kapat">✕</button>
+        <div id="drawer-content"></div>
+      </aside>
+    </section>
+
+    <!-- Mobil Görünüm Değiştirici -->
+    <div class="mobile-view-switch" role="tablist" aria-label="Görünüm seçimi">
+      <button type="button" class="switch-btn active" id="mobile-show-map" role="tab" aria-selected="true">Harita</button>
+      <button type="button" class="switch-btn" id="mobile-show-list" role="tab" aria-selected="false">Liste (<span id="mobile-list-count">0</span>)</button>
+    </div>
+  </main>
+
+  <!-- SEO & Bilgilendirme Bölümü (Haritanın Altında) -->
+  <section class="seo-section" aria-labelledby="seo-heading">
+    <div class="seo-container">
+      <header class="seo-hero">
+        <h1 id="seo-heading">Türkiye ve Dünyadaki Elektrikli Araç Şarj İstasyonları</h1>
+        <p>
+          <strong>CeyGo</strong> ile ZES, Trugo, Eşarj, Voltrun, Tesla, Astor, Sharz.net, Beefull ve daha birçok ağın
+          şarj istasyonlarını tek haritada inceleyin. Hızlı konum tespitiyle en yakın noktayı bulun,
+          harita üzerinde canlı rota çizin ve güvenle yola çıkın.
+        </p>
+      </header>
+
+      <div class="seo-grid">
+        <article class="seo-card">
+          <h2>Canlı Açık Veri &amp; Global Kapsam</h2>
+          <p>
+            Yalnızca Türkiye ile sınırlı değildir. Avrupa ve dünya genelinde herhangi bir şehri arayabilir veya
+            haritayı kaydırarak <em>Bu Alanı Canlı Tara</em> düğmesiyle güncel açık kaynak şarj noktalarını görebilirsiniz.
+          </p>
+        </article>
+        <article class="seo-card">
+          <h2>Akıllı Güç &amp; Soket Filtreleme</h2>
+          <p>
+            Uzun yol için 120 kW ve 180 kW üstü DC ultra hızlı istasyonları, şehir içi konaklamalar için AC Type 2
+            noktalarını veya aracınıza uygun CCS2 / CHAdeMO / Tesla soketlerini saniyeler içinde filtreleyin.
+          </p>
+        </article>
+        <article class="seo-card">
+          <h2>Tek Tıkla Yol Tarifi &amp; Favoriler</h2>
+          <p>
+            Seçtiğiniz istasyon için doğrudan Google Haritalar, Yandex Navi veya Apple Haritalar ile rota oluşturabilir,
+            sık kullandığınız durakları favorilerinize kaydedebilirsiniz.
+          </p>
+        </article>
+      </div>
+
+      <div class="faq-block">
+        <h2>Şarj kWh Birim Fiyatları</h2>
+        <ul id="price-list"></ul>
+        <p>Fiyatlar karşılaştırma sitelerinden derlenmiştir; şarj öncesi operatör uygulamasından doğrulayın.</p>
+      </div>
+
+      <div class="faq-block">
+        <h2>Sıkça Sorulan Sorular</h2>
+        <details>
+          <summary>Gösterilen istasyon verileri ne kadar güncel?</summary>
+          <p>
+            Yakınlaştırdığınız alandaki veriler doğrudan OpenStreetMap (Overpass API) topluluk veritabanından canlı olarak
+            çekilir. Ayrıca isteğe bağlı olarak Ayarlar menüsünden ücretsiz OpenChargeMap API anahtarınızı ekleyerek
+            ek istasyon kayıtlarını haritaya dahil edebilirsiniz. Anlık doluluk ve fiyat bilgisi için ilgili şarj
+            operatörünün resmi uygulamasını kontrol etmenizi öneririz.
+          </p>
+        </details>
+        <details>
+          <summary>Hangi soket tipleri elektrikli araçlarda en yaygın?</summary>
+          <p>
+            Türkiye ve Avrupa'da AC şarj için <strong>Type 2 (Mennekes)</strong>, DC hızlı şarj için ise
+            <strong>CCS2</strong> standardı yaygındır. Bazı eski model araçlarda <strong>CHAdeMO</strong> soketi bulunur.
+          </p>
+        </details>
+        <details>
+          <summary>Kendi şarj istasyonumu veya eksik bir noktayı nasıl eklerim?</summary>
+          <p>
+            CeyGo açık veri ekosistemini kullanır. Eksik veya hatalı bir istasyonu doğrudan
+            <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap.org</a>
+            üzerinde <code>amenity=charging_station</code> etiketiyle eklediğinizde haritada otomatik olarak görünür.
+          </p>
+        </details>
+      </div>
+
+      <footer class="site-footer">
+        <p>
+          <strong>CeyGo</strong> — Ücretsiz elektrikli araç şarj istasyonu ve rota rehberi.
+          Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> katkıcıları,
+          altlık © CARTO. Konumlar bilgilendirme amaçlıdır; ücret ve anlık uygunluk için operatör uygulamasını kontrol edin.
+        </p>
+        <p style="margin-top:6px;">
+          <a href="gizlilik.html">Gizlilik Politikası &amp; KVKK</a> ·
+          <a href=".well-known/security.txt">Güvenlik Bildirimi</a>
+        </p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Ayarlar / Veri Kaynağı Modalı -->
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-head">
+        <h2 id="settings-title">Veri Kaynakları &amp; Ayarlar</h2>
+        <button type="button" class="drawer-close" id="settings-close" aria-label="Pencereyi kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">
+          CeyGo varsayılan olarak ücretsiz ve anahtar gerektirmeyen <strong>OpenStreetMap Overpass API</strong>
+          ile canlı veri çeker. İsterseniz ek kapsam için ücretsiz bir
+          <a href="https://openchargemap.org/site/develop/api" target="_blank" rel="noopener noreferrer">OpenChargeMap API anahtarı</a>
+          ekleyebilirsiniz (yalnızca tarayıcınızda saklanır).
+        </p>
+
+        <label class="field modal-field">
+          <span>OpenChargeMap API Anahtarı (İsteğe Bağlı)</span>
+          <input type="text" id="input-ocm-key" placeholder="Örn: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="input-include-seed" checked />
+          <span>Türkiye başlangıç dizinini (hızlı önizleme) göster</span>
+        </label>
+
+        <div class="modal-stats">
+          <div><strong id="stat-seed">0</strong><span>Başlangıç Dizini</span></div>
+          <div><strong id="stat-osm">0</strong><span>Canlı OSM</span></div>
+          <div><strong id="stat-ocm">0</strong><span>OpenChargeMap</span></div>
+        </div>
+
+        <div class="modal-extra-info">
+          <div class="info-row">
+            <span>Yayındaki Alan Adı</span>
+            <code id="info-site-url">https://ceygo.web.app</code>
+          </div>
+          <div class="info-row">
+            <span>Google Analytics</span>
+            <code id="info-ga-id">Ayarlanmadı</code>
+          </div>
+          <p class="modal-note" style="margin:8px 0 0;font-size:0.77rem;">
+            Özel alan adınızı tek komutla tanımlamak için proje klasöründeki <code>alan-adi-ayarla.ps1</code> dosyasını çalıştırabilirsiniz.
+          </p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="btn-test-ocm">OCM Test Et</button>
+        <button type="button" class="btn btn-secondary" id="btn-clear-cache">Önbelleği Temizle</button>
+        <button type="button" class="btn btn-primary" id="btn-save-settings">Kaydet ve Uygula</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirim (Toast) -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scriptler (Klasik script sırası: file:// çift tıklama, localhost ve Firebase Hosting uyumlu) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/seed-stations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="fiyatlar.js"></script>
+  <script src="fiyat-goster.js"></script>
+</body>
+</html>
